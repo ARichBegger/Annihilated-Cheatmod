@@ -1,0 +1,19 @@
+# .NET build output (under each mod's src/)
+**/bin/
+**/obj/
+
+# IDE / editor
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Note: mods/*/dist/*.zip are intentionally committed so users can download directly.

@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>AnnihilatedCurseFree</AssemblyName>
+    <RootNamespace>CurseFree</RootNamespace>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <TargetFramework>net6.0</TargetFramework>
+    <LangVersion>10.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>1.0.0.0</FileVersion>
+    <!-- 游戏安装目录;构建时可用 -p:GameDir="..." 覆盖 -->
+    <GameDir Condition="'$(GameDir)' == ''">E:/SteamLibrary/steamapps/common/Annihilated</GameDir>
+    <MlDir>$(GameDir)/MelonLoader/net6</MlDir>
+    <Il2cppDir>$(GameDir)/MelonLoader/Il2CppAssemblies</Il2cppDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="MelonLoader"><HintPath>$(MlDir)/MelonLoader.dll</HintPath></Reference>
+    <Reference Include="0Harmony"><HintPath>$(MlDir)/0Harmony.dll</HintPath></Reference>
+    <Reference Include="Il2CppInterop.Runtime"><HintPath>$(MlDir)/Il2CppInterop.Runtime.dll</HintPath></Reference>
+    <Reference Include="Assembly-CSharp"><HintPath>$(Il2cppDir)/Assembly-CSharp.dll</HintPath></Reference>
+    <Reference Include="Il2Cppmscorlib"><HintPath>$(Il2cppDir)/Il2Cppmscorlib.dll</HintPath></Reference>
+    <Reference Include="Il2CppSystem.Core"><HintPath>$(Il2cppDir)/Il2CppSystem.Core.dll</HintPath></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(Il2cppDir)/UnityEngine.CoreModule.dll</HintPath></Reference>
+    <Reference Include="UnityEngine.UI"><HintPath>$(Il2cppDir)/UnityEngine.UI.dll</HintPath></Reference>
+    <Reference Include="Unity.InputSystem"><HintPath>$(Il2cppDir)/Unity.InputSystem.dll</HintPath></Reference>
+    <Reference Include="Il2CppElringus.Naninovel.Runtime"><HintPath>$(Il2cppDir)/Il2CppElringus.Naninovel.Runtime.dll</HintPath></Reference>
+  </ItemGroup>
+</Project>
