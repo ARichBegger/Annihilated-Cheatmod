@@ -1,32 +1,37 @@
-# GitHub 推送说明
+# 仓库状态与维护
 
-本地仓库已初始化并完成 2 个提交（`main` 分支），内容包含三个独立 Mod 的源码、安装脚本、文档、致谢与预编译 ZIP。
+## 当前状态
 
-## 情况说明
+本仓库已完整初始化并推送到 `main` 分支，包含：
 
-GitHub 连接器（App 集成）无权**创建仓库**（调用返回 `403 Resource not accessible by integration`），
-因此需要你先在 GitHub 网页手动创建一个空仓库，然后任选一种方式推送。
+- 三个独立 Mod 的源码（`mods/*/src/`）
+- 三个一键安装包 ZIP（`mods/*/dist/*.zip`，可直接下载安装）
+- 每个 Mod 的 README、NOTICE（致谢与反编译声明）、Install.bat
+- 根目录 README、CREDITS、LICENSE（MIT）、docs/CHANGELOG
 
-## 方式 A：本地 git push（推荐，可上传 ZIP 二进制）
+## 后续维护流程
 
-1. 在 GitHub 网页创建空仓库：`Annihilated-Item-Tweaks`（Public，**不要**勾选添加 README/LICENSE，保持空仓库）。
-2. 打开终端执行（Git 已装在你的环境）：
+修改源码后：
 
 ```bash
 cd "E:/WorkBuddyFiles/2026-12-09-22-17-32/mod-project/tweaks/github-release"
-git remote add origin https://github.com/ARichBegger/Annihilated-Item-Tweaks.git
-git push -u origin main
+# 1. 改源码 / 文档
+# 2. 重新编译（各 mod 的 src/*.csproj），把新 DLL 放进对应 package/Mods/
+# 3. 重新打包 dist/*.zip
+# 4. 提交并推送
+git add -A
+git commit -m "说明改动"
+git push origin main
 ```
 
-若提示认证，使用 Personal Access Token（需要 `repo` 权限）作为密码。
+注意：Windows 凭据管理器已保存认证，无需每次登录。
 
-## 方式 B：让 Assistant 通过 GitHub 连接器推送文本文件
+## 发布 Release（可选）
 
-创建空仓库后告诉我，我会用连接器把源码/README/NOTICE/bat 等文本文件批量推送。
-注意：GitHub 连接器只能传文本，**无法上传 ZIP/DLL 二进制**，
-这些文件需通过方式 A 的本地 push 或网页手动上传 Release。
+把三个 `dist/*.zip` 作为 GitHub Release 附件上传（tag 如 `v1.0.0`），
+方便用户在 Releases 页面直接下载。仓库内已保留 ZIP 副本，即使不建 Release 也能通过
+`mods/*/dist/` 下载。
 
-## 建议的 Release 结构
+## 致谢与协议
 
-把三个 `dist/*.zip` 作为 GitHub Release 附件上传（tag 例如 `v1.0.0`），
-方便用户一键下载安装；仓库本身保留源码与文档。
+见 `CREDITS.md` 与各 Mod 的 `NOTICE.md`。源码 MIT 许可，见 `LICENSE`。
