@@ -20,7 +20,7 @@
 
 | Mod | 功能 | 下载 |
 | --- | --- | --- |
-| **命毁调整**<br>`Dreak Tweaks` | 命毁（kick）：移除后排使用限制；持有数上限 `2+DEX/10` → `10+DEX/10`；基础伤害 11 → 20（保留 STR 加成） | [ZIP](mods/DreakTweaks/dist/Annihilated-DreakTweaks.zip) · [说明](mods/DreakTweaks/README.md) |
+| **命毁调整**<br>`Dreak Tweaks` v1.1 | 命毁：后排限制移除、持有数上限放宽、伤害 11→20；**另移除战士专有武器/弩弓类的前后排限制**（白名单） | [ZIP](mods/DreakTweaks/dist/Annihilated-DreakTweaks.zip) · [说明](mods/DreakTweaks/README.md) |
 | **夺取限制移除**<br>`Steal Unlock` v1.1 | 移除指定卡牌的「无法夺取武器 / 无法致命」(`cantStealItem`) 限制；默认解除杂种剑、村正 | [ZIP](mods/StealUnlock/dist/Annihilated-StealUnlock.zip) · [说明](mods/StealUnlock/README.md) |
 | **诅咒只增不减**<br>`Curse Free` | 诅咒消耗 = 0：休息点、诅咒生成、重抽等所有 `curse-=N` 扣减全部拦截 | [ZIP](mods/CurseFree/dist/Annihilated-CurseFree.zip) · [说明](mods/CurseFree/README.md) |
 
