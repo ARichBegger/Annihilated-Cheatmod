@@ -21,7 +21,7 @@
 | Mod | 功能 | 下载 |
 | --- | --- | --- |
 | **命毁调整**<br>`Dreak Tweaks` | 命毁（kick）：移除后排使用限制；持有数上限 `2+DEX/10` → `10+DEX/10`；基础伤害 11 → 20（保留 STR 加成） | [ZIP](mods/DreakTweaks/dist/Annihilated-DreakTweaks.zip) · [说明](mods/DreakTweaks/README.md) |
-| **夺取限制移除**<br>`Steal Unlock` | 移除指定卡牌的「无法夺取武器 / 无法致命」(`cantStealItem`) 限制；默认白名单为空 | [ZIP](mods/StealUnlock/dist/Annihilated-StealUnlock.zip) · [说明](mods/StealUnlock/README.md) |
+| **夺取限制移除**<br>`Steal Unlock` v1.1 | 移除指定卡牌的「无法夺取武器 / 无法致命」(`cantStealItem`) 限制；默认解除杂种剑、村正 | [ZIP](mods/StealUnlock/dist/Annihilated-StealUnlock.zip) · [说明](mods/StealUnlock/README.md) |
 | **诅咒只增不减**<br>`Curse Free` | 诅咒消耗 = 0：休息点、诅咒生成、重抽等所有 `curse-=N` 扣减全部拦截 | [ZIP](mods/CurseFree/dist/Annihilated-CurseFree.zip) · [说明](mods/CurseFree/README.md) |
 
 > 💡 也可从 [Releases](https://github.com/ARichBegger/Annihilated-Cheatmod/releases) 页面下载（推荐）。
@@ -42,9 +42,10 @@
 
 ## ⚠️ 重要说明
 
-- **Steal Unlock** 默认不改动任何卡牌。启用前请阅读 [其说明](mods/StealUnlock/README.md)：
+- **Steal Unlock** v1.1 默认解除杂种剑（`busteredSword`）和村正（`muramasa`）的限制——它们底层带 `stealWeaponOnKill`，支持夺取。详见 [其说明](mods/StealUnlock/README.md)：
   - 切勿把召唤卡加入白名单 —— 会导致攻击条不生成、战斗卡死。
   - 无限次数剑（`soldierSword` / `heroSword` / `heroSwordUbau`）底层攻击条无夺取区段，不支持解除，已被硬性排除。
+  - 配置文件的 `Unlock=` 用于在内置默认之外**追加**卡牌。
 - **Curse Free** 只拦截诅咒减少，诅咒获取（碎武器、亡语等）照常生效。
 
 ## 🔨 从源码构建

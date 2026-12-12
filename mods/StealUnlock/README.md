@@ -6,7 +6,14 @@
 ## 功能
 
 移除指定卡牌的"无法夺取武器/无法致命"(cantStealItem)限制。
-默认白名单为空——不移除任何卡的限制，需自己配置。
+
+**v1.1 内置默认白名单**（反编译确认这些卡同时带 `cantStealItem` + `stealWeaponOnKill`，
+底层支持"用后销毁夺取牌"流程，解除安全）：
+
+| resourceName | 名称 |
+| --- | --- |
+| `busteredSword` | 杂种剑（Bastard Sword） |
+| `muramasa` | 村正 |
 
 ## 配置
 
@@ -16,7 +23,7 @@
 Unlock=
 ```
 
-把要解除限制的卡牌 resourceName 填在 `Unlock=` 后面，逗号分隔。
+`Unlock=` 用于在**内置默认之外追加**更多卡牌的 resourceName，逗号分隔。留空即只用内置默认。
 
 **重要警告：**
 - 不要把召唤卡加入列表 —— 它们依赖该限制走正常流程，误删会导致攻击条不生成、战斗卡死。

@@ -1,5 +1,25 @@
 # 变更记录
 
+## Steal Unlock v1.1.0 (2026-12-12) — 补充默认白名单
+
+用户实测：杂种剑（busteredSword）等卡牌的"无法夺取/致命"限制未解除。
+
+根因：v1.0 默认白名单为空（因无限次数剑底层不支持，上一版全部清空），
+但杂种剑等**底层支持夺取**的卡也被一并漏掉了。
+
+反编译取证（startupdata 道具配置串）：
+
+- `busteredSword`（杂种剑）：`cantStealItem, stealWeaponOnKill` —— 支持夺取 ✓
+- `muramasa`（村正）：`cantStealItem, stealWeaponOnKill` —— 支持夺取 ✓
+- `heavyBowgun` 等：`cantStealItem` 但无 `stealWeaponOnKill` —— 不支持 ✗
+
+修复：StealUnlock 内置默认白名单加入 `busteredSword`、`muramasa`（配置文件可继续追加）。
+无限次数剑仍硬性排除。Dreak Tweaks / Curse Free 不受影响。
+
+> 另注：用户报告的"合成卡夺取武器时崩溃"经取证与本项目无关——是 PerfectAttack
+> 概率模式（跳过 QTE）与游戏夺取流程（`startAndWaitForStealHover` 等待 QTE 区段点击）
+> 的冲突。详见交付说明。
+
 ## v1.6.0 (2026-12-12) — 移除无限次数剑的解除限制 + 开源整理
 
 用户反馈:士兵剑/勇者剑这类无限次数卡底层不支持解除限制。

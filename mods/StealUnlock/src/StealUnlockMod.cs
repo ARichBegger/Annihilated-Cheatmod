@@ -8,7 +8,7 @@ using Il2CppInterop.Runtime.InteropTypes.Arrays;
 using MelonLoader;
 using UnityEngine;
 
-[assembly: MelonInfo(typeof(StealUnlock.StealUnlockMod), "Annihilated Steal Unlock", "1.0.0", "WorkBuddy")]
+[assembly: MelonInfo(typeof(StealUnlock.StealUnlockMod), "Annihilated Steal Unlock", "1.1.0", "WorkBuddy")]
 [assembly: MelonGame(null, null)]
 
 namespace StealUnlock;
@@ -31,7 +31,15 @@ public sealed class StealUnlockMod : MelonMod
     {
         "soldierSword", "heroSword", "heroSwordUbau"
     };
-    private static readonly HashSet<string> _whitelist = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+    // 内置默认白名单(v1.1):反编译确认这些卡同时带 cantStealItem + stealWeaponOnKill,
+    // 底层支持"用后销毁夺取牌"流程,解除限制是安全的。
+    // - busteredSword 杂种剑: cantStealItem, stealWeaponOnKill
+    // - muramasa     村正:   cantStealItem, stealWeaponOnKill
+    // 无限次数剑仍在 _excluded 中硬性排除。
+    private static readonly HashSet<string> _whitelist = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+    {
+        "busteredSword", "muramasa"
+    };
     private static readonly HashSet<IntPtr> _patched = new HashSet<IntPtr>();
     private static int _unlocked, _descStripped;
     private static double _nextScanAt;
@@ -39,7 +47,7 @@ public sealed class StealUnlockMod : MelonMod
     public override void OnInitializeMelon()
     {
         Log = LoggerInstance;
-        Log.Msg("[StealUnlock] v1.0.0 initializing");
+        Log.Msg("[StealUnlock] v1.1.0 initializing");
         LoadConfig();
         Patch("Inventory.AddItem", typeof(Inventory), "AddItem",
             postfix: nameof(AddItem_Postfix), argTypes: new[] { typeof(ItemData) });
@@ -76,10 +84,11 @@ public sealed class StealUnlockMod : MelonMod
             if (!File.Exists(path))
             {
                 File.WriteAllText(path,
-                    "# Annihilated Steal Unlock v1.0 配置\n" +
-                    "# 移除\"无法夺取武器/无法致命\"限制的卡牌 resourceName(逗号分隔)\n" +
-                    "# 默认留空:不移除任何卡的限制。\n" +
+                    "# Annihilated Steal Unlock v1.1 配置\n" +
+                    "# 在内置默认白名单之外,追加要移除\"无法夺取武器/无法致命\"限制的卡牌 resourceName(逗号分隔)\n" +
+                    "# 内置默认(底层确认支持夺取): busteredSword 杂种剑, muramasa 村正\n" +
                     "# 警告:不要加入召唤卡(会卡死),也不要加入无限次数剑(底层不支持)。\n" +
+                    "# 只加入同时带 stealWeaponOnKill 的\"用后销毁夺取牌\"。\n" +
                     "Unlock=\n", System.Text.Encoding.UTF8);
                 Log.Msg($"[StealUnlock] 已生成配置: {path}");
             }
