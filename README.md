@@ -47,7 +47,7 @@
   - 无限次数剑（`soldierSword` / `heroSword` / `heroSwordUbau`）底层攻击条无夺取区段，不支持解除，已被硬性排除。
   - 配置文件的 `Unlock=` 用于在内置默认之外**追加**卡牌。
 - **Curse Free** 只拦截诅咒减少，诅咒获取（碎武器、亡语等）照常生效。
-- 🚨 **夺取武器时崩溃？** 若使用 PerfectAttack 且处于概率模式（mode=1），跳过 QTE 会与游戏夺取流程冲突导致卡死。夺取时请切回 QTE 模式（mode=0）。详见 [崩溃诊断报告](docs/CRASH-ANALYSIS.md)。
+- 🚨 **夺取武器时崩溃？** 若使用 PerfectAttack 且处于概率模式（mode=1），跳过 QTE 会与游戏夺取流程冲突导致卡死。夺取时请切回 QTE 模式（mode=0）。详见 [崩溃诊断报告](docs/CRASH-ANALYSIS.md) 与 [Steam 指南交叉复核](docs/GUIDE-CROSSCHECK.md)。
 
 ## 🔨 从源码构建
 
